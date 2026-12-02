@@ -1,38 +1,10 @@
 // Локальные дополнения к исходному сайту. Демо-сведения помечены в HTML.
 (()=>{const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const achievements=[
- {number:'2017',label:'Год создания',description:'Год создания Централизованной бухгалтерии Московской области.'},
- {number:'359',label:'Обслуживаемых организаций',description:'Государственные учреждения и государственные органы Московской области.'},
- {number:'394 000',label:'Сотрудников, которым рассчитывается зарплата',description:'Ежемесячный расчёт и начисление заработной платы.'},
- {number:'1 350',label:'Сотрудников ЦБ МО',description:'Команда Централизованной бухгалтерии Московской области.'},
- {number:'15',label:'Управлений в Московской области',description:'Бухгалтерские подразделения ЦБ МО.'}
-];let slide=0;
-const hero=$('.revision-hero-slider');
-const heroPhotos=['office','accounting','payroll','team','analytics'];
-let heroTimer=null,heroPaused=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-function showAchievement(i){
- slide=(i+achievements.length)%achievements.length;const item=achievements[slide];
- $('#hero-number').textContent=item.number;$('#hero-label').textContent=item.label;
- $('#hero-description').textContent=item.description;$('#achievement-count').textContent=`${slide+1} / ${achievements.length}`;
- hero.style.setProperty('--hero-photo',`url("/new.cbmo-site/assets/hero/${heroPhotos[slide]}.jpg")`);
- all('[data-hero-slide]').forEach(b=>b.setAttribute('aria-current',String(+b.dataset.heroSlide===slide)));
-}
-function resetHeroTimer(){clearInterval(heroTimer);heroTimer=null;if(hero&&!heroPaused&&!document.hidden)heroTimer=setInterval(()=>showAchievement(slide+1),7000)}
-function manualHero(i){showAchievement(i);resetHeroTimer()}
-if(hero){
- all('[data-achievement]').forEach(b=>b.onclick=()=>manualHero(slide+(b.dataset.achievement==='next'?1:-1)));
- all('[data-hero-slide]').forEach(b=>b.onclick=()=>manualHero(+b.dataset.heroSlide));
- hero.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();manualHero(slide+(e.key==='ArrowRight'?1:-1))}});
- hero.addEventListener('focusin',()=>clearInterval(heroTimer));
- hero.addEventListener('focusout',e=>{if(!hero.contains(e.relatedTarget))resetHeroTimer()});
- document.addEventListener('visibilitychange',resetHeroTimer);
- showAchievement(0);resetHeroTimer();
- heroPhotos.forEach(name=>{const image=new Image();image.src=`/new.cbmo-site/assets/hero/${name}.jpg`});
-}
 function search(input,update){let clear=input.parentElement.querySelector('.revision-clear');input.addEventListener('input',()=>{clear.hidden=!input.value;update(input.value)});clear.onclick=()=>{input.value='';clear.hidden=true;update('');input.focus()};update('')}
 const items=all('.map_item_map');let map=null,markers=[];
 if(items.length){
- if(window.L){map=L.map('map',{scrollWheelZoom:false}).setView([55.65,37.7],8);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);map.zoomControl._zoomInButton.setAttribute('aria-label','Приблизить');map.zoomControl._zoomOutButton.setAttribute('aria-label','Отдалить');let groups={};items.forEach((x,i)=>(groups[x.dataset.map]??=[]).push(i));Object.values(groups).forEach(ids=>{let x=items[ids[0]],names=ids.map(i=>items[i].querySelector(':scope>span').textContent),label=ids.length>1?ids.length:names[0].match(/№\s*(\d+)/)[1];let m=L.marker(JSON.parse(x.dataset.map),{icon:L.divIcon({className:'revision-map-marker',html:String(label),iconSize:[32,32]}),title:names.join(', ')}).addTo(map).bindPopup(ids.map(i=>items[i].querySelector('.baloon_content').innerHTML).join('<hr>'));markers.push({ids,m})});map.fitBounds(items.map(x=>JSON.parse(x.dataset.map)),{padding:[30,30]})}
+ items.forEach(item=>{if(item.querySelector('.baloon_content').textContent.includes('Коккинаки'))item.dataset.map='[55.804719,37.54692]'});
+ if(window.L){map=L.map('map',{scrollWheelZoom:false}).setView([55.65,37.7],8);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);map.zoomControl._zoomInButton.setAttribute('aria-label','Приблизить');map.zoomControl._zoomOutButton.setAttribute('aria-label','Отдалить');let groups={};items.forEach((x,i)=>(groups[x.dataset.map]??=[]).push(i));Object.values(groups).forEach(ids=>{let x=items[ids[0]],isOffice=ids.some(i=>items[i].querySelector(':scope>span').textContent.match(/№\s*6\b/)),names=ids.map(i=>items[i].querySelector(':scope>span').textContent),label=ids.length>1?ids.length:names[0].match(/№\s*(\d+)/)[1];let m=L.marker(JSON.parse(x.dataset.map),{icon:L.divIcon({className:'revision-map-marker',html:isOffice?'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 21V3h11v18M16 9h4v12H3M9 7h3M9 11h3M9 15h3M9 21v-3h3v3"/></svg>':String(label),iconSize:[32,32]}),title:(isOffice?['Центральный аппарат',...names]:names).join(', ')}).addTo(map).bindTooltip((isOffice?['Центральный аппарат',...names]:names).map(escape).join('<br>'),{direction:'top'}).bindPopup((isOffice?'<h3>Центральный аппарат</h3>':'')+ids.map(i=>items[i].querySelector('.baloon_content').innerHTML).join('<hr>'));markers.push({ids,m})});map.fitBounds(items.map(x=>JSON.parse(x.dataset.map)),{padding:[30,30]})}
  items.forEach((x,i)=>{let title=x.querySelector(':scope>span'),button=document.createElement('button');button.type='button';button.className='revision-map-focus';button.setAttribute('aria-label',title.textContent+' — показать на карте');title.before(button);button.append(title);button.onclick=()=>{if(map){map.setView(JSON.parse(x.dataset.map),13);markers.find(m=>m.ids.includes(i))?.m.openPopup()}else window.open('https://yandex.ru/maps/?pt='+JSON.parse(x.dataset.map).reverse().join(',')+'&z=15','_blank','noopener')}})}
 all('a[target="_blank"]').forEach(a=>a.rel='noopener');})();
 // Подменю «О нас»: наведение мышью, клавиатура и нажатие на сенсорном экране.
@@ -46,6 +18,8 @@ document.querySelectorAll('.about-nav-dropdown').forEach(menu=>{
  menu.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();setOpen(false);trigger.focus()}if(e.key==='ArrowDown'&&e.target===trigger){e.preventDefault();setOpen(true);menu.querySelector('a').focus()}});
  document.addEventListener('click',e=>{if(!menu.contains(e.target))setOpen(false)});
 });
+// Mobile fixed header reserves its actual height before any scrolling.
+(()=>{const header=document.querySelector('header');if(!header)return;const sync=()=>document.documentElement.style.setProperty('--site-header-height',header.getBoundingClientRect().height+'px');new ResizeObserver(sync).observe(header);window.addEventListener('resize',sync);sync()})();
 // Карусель направлений: кнопки, клавиатура и нативное перелистывание пальцем.
 (()=>{
  const viewport=document.querySelector('.activity-viewport');if(!viewport)return;
