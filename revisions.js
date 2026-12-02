@@ -20,6 +20,8 @@ document.querySelectorAll('.about-nav-dropdown').forEach(menu=>{
 });
 // Mobile fixed header reserves its actual height before any scrolling.
 (()=>{const header=document.querySelector('header');if(!header)return;const sync=()=>document.documentElement.style.setProperty('--site-header-height',header.getBoundingClientRect().height+'px');new ResizeObserver(sync).observe(header);window.addEventListener('resize',sync);sync()})();
+// Keep disclosure interaction at the current viewport position.
+document.querySelectorAll('.leadership-directions').forEach(details=>{const summary=details.querySelector('summary');summary.addEventListener('click',e=>{e.preventDefault();const top=window.scrollY;summary.focus({preventScroll:true});details.open=!details.open;requestAnimationFrame(()=>window.scrollTo({top,behavior:'instant'}))})});
 // Карусель направлений: кнопки, клавиатура и нативное перелистывание пальцем.
 (()=>{
  const viewport=document.querySelector('.activity-viewport');if(!viewport)return;
