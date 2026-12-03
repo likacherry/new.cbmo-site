@@ -696,7 +696,7 @@ header button.m_menu_btn{border:0;background:transparent;padding:0;display:grid;
  .top_work{height:auto!important;min-height:270px!important;padding-top:24px!important;padding-bottom:150px!important;background-size:100% auto!important;background-position:center bottom!important}
  .docs h1,.top h1{font-size:calc(27px + 1pt)!important;line-height:1.3!important;overflow-wrap:normal}
  .revision-document-group>summary,.corruption-document-group>summary{font-size:calc(18px - 1pt)!important;line-height:1.5}
- .docs_items .mflex>a{font-size:calc(14px + 1pt)!important}
+ .docs_items .mflex>a{font-size:calc(14px)!important}
  .totop{width:42px!important;height:42px!important;right:18px!important;bottom:calc(22px + env(safe-area-inset-bottom))!important}
 }
 /* Banner statement, four desktop directions and aligned mobile card rows. */
