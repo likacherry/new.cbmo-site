@@ -699,3 +699,34 @@ header button.m_menu_btn{border:0;background:transparent;padding:0;display:grid;
  .docs_items .mflex>a{font-size:calc(14px + 1pt)!important}
  .totop{width:42px!important;height:42px!important;right:18px!important;bottom:calc(22px + env(safe-area-inset-bottom))!important}
 }
+/* Banner statement, four desktop directions and aligned mobile card rows. */
+.homepage-original-photo{display:flex;align-items:center}.homepage-original-photo>.container{width:100%}
+.homepage-original-photo h1{max-width:620px;font-size:calc(30px + 1pt);line-height:1.5;text-transform:uppercase;font-weight:600;margin:0;color:#4564a5}
+.homepage-static-intro{padding:36px 0 12px}.homepage-static-stats{margin-bottom:16px}
+.activity-section{padding-top:30px!important;padding-bottom:36px!important}
+.activity-card{display:grid!important;grid-template-rows:112px 62px 1fr;gap:0;min-height:350px!important;padding:22px 18px!important}
+.activity-card-top{min-height:0!important;align-items:start}.activity-card h3{font-size:calc(19px + 1pt)!important;line-height:1.35!important}
+.activity-card .activity-tagline{margin:0!important;padding:10px 0 12px;box-sizing:border-box;align-self:stretch;font-size:calc(13px + 1pt)!important;line-height:1.5}
+.activity-card ul{margin:16px 0 0!important;font-size:calc(13px + 1pt)!important;line-height:1.55!important;align-self:start}
+@media(min-width:992px){.activity-track{grid-auto-columns:calc((100% - 48px)/4)!important;gap:16px!important}.activity-controls,.activity-dots{display:none!important}.activity-viewport{overflow:hidden!important}}
+.seo{padding-top:28px!important;padding-bottom:28px!important}.seo .mflex4{gap:28px!important}.seo_descr{max-width:760px}
+.seo_descr .leadership-directions{max-width:560px}
+.zam{padding-top:28px!important;padding-bottom:28px!important}.zam .revision-deputies{gap:20px!important}.zam .revision-deputies>.zam_item{padding:22px!important;gap:12px!important}
+.zam .revision-deputies .leadership-facts{margin:10px 0!important;padding:6px 0!important}
+.zam .revision-deputies .leadership-directions{margin-top:12px!important;padding-top:0!important}
+.zam .revision-deputy-body{justify-content:flex-start}
+@media(max-width:767px){
+ .homepage-original-photo h1{font-size:calc(19px + 1pt)!important;line-height:1.45!important;max-width:72%;text-transform:none;background:#dff3fbb3;border-radius:12px;padding:12px}
+ .activity-card{grid-template-rows:150px 84px 1fr;min-height:480px!important;padding:16px 12px!important}
+ .activity-card h3{font-size:calc(14px + 1pt)!important;line-height:1.4!important}
+ .activity-card .activity-tagline{font-size:calc(12px + 1pt)!important;line-height:1.5!important;margin:0!important}
+ .activity-card ul{margin-top:14px!important;font-size:calc(12px + 1pt)!important}
+ .authority-count{padding:10px 3px!important;box-sizing:border-box}.authority-count>span{font-size:calc(10px + 1pt)!important;line-height:1.3;overflow-wrap:anywhere;white-space:normal;display:block;max-width:100%}.authority-count strong{font-size:calc(25px + 1pt)!important}
+ .authority-children>summary{grid-template-columns:minmax(0,1fr) 66px 22px!important}.authority-count{width:66px!important}
+ .form-row{padding:0 16px!important}.form-row>.col-12{flex:0 0 100%!important;width:100%!important;max-width:100%!important}
+ .form-row label{display:block;max-width:100%;white-space:normal!important;overflow-wrap:anywhere;font-size:calc(14px + 1pt)!important;line-height:1.6}
+ .form-row input:not([type=checkbox]),.form-row textarea{font-size:calc(16px + 1pt)!important;max-width:100%!important;box-sizing:border-box}
+ .form-row .custom-control{padding-left:26px!important;margin-right:0!important}.form-row .custom-control-label::before,.form-row .custom-control-label::after{left:-26px!important}
+ .form-row .col-auto{padding-left:0!important}
+}
+@media(max-width:767px){.authority-children>summary{grid-template-columns:minmax(0,1fr) 76px 22px!important}.authority-count{width:76px!important}.authority-count>span{white-space:nowrap!important;overflow-wrap:normal}}
