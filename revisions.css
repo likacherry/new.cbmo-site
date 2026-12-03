@@ -656,8 +656,8 @@ html,body,button,input,select,textarea,h1,h2,h3,h4,h5,h6,.seo_name,.zam_item_nam
 .mobile-brand-description{display:none}
 header button.m_menu_btn{border:0;background:transparent;padding:0;display:grid;place-items:center}header button.m_menu_btn img{display:block;width:32px;height:32px}
 .docs h1,.top_korup h1,.corruption h1{font-size:32px!important;font-weight:700!important}
-.revision-document-group>summary,.corruption-document-group>summary{font-size:20px!important;font-weight:700!important}
-.docs_items .mflex>a{font-size:15px!important;line-height:1.5!important;min-width:0;overflow-wrap:anywhere}
+.revision-document-group>summary,.corruption-document-group>summary{font-size:calc(20px - 1pt)!important;font-weight:700!important}
+.docs_items .mflex>a{font-size:calc(15px)!important;line-height:1.5!important;min-width:0;overflow-wrap:anywhere}
 .top_work{background-size:contain!important;background-position:center!important;background-color:#e1eef5}
 .totop{right:max(20px,env(safe-area-inset-right))!important;bottom:max(24px,env(safe-area-inset-bottom))!important;z-index:1900!important;transform:none!important}
 @media(max-width:991px){
@@ -694,7 +694,7 @@ header button.m_menu_btn{border:0;background:transparent;padding:0;display:grid;
  footer .footer-ministry,footer .footer-cbmo{min-width:0!important;padding:0!important}
  .top_work{height:auto!important;min-height:270px!important;padding-top:24px!important;padding-bottom:150px!important;background-size:100% auto!important;background-position:center bottom!important}
  .docs h1,.top h1{font-size:27px!important;line-height:1.3!important;overflow-wrap:normal}
- .revision-document-group>summary,.corruption-document-group>summary{font-size:18px!important;line-height:1.5}
+ .revision-document-group>summary,.corruption-document-group>summary{font-size:calc(18px - 1pt)!important;line-height:1.5}
  .docs_items .mflex>a{font-size:14px!important}
  .totop{width:42px!important;height:42px!important;right:18px!important;bottom:calc(22px + env(safe-area-inset-bottom))!important}
 }
@@ -729,3 +729,17 @@ header button.m_menu_btn{border:0;background:transparent;padding:0;display:grid;
  .form-row .col-auto{padding-left:0!important}
 }
 @media(max-width:767px){.authority-children>summary{grid-template-columns:minmax(0,1fr) 76px 22px!important}.authority-count{width:76px!important}.authority-count>span{white-space:nowrap!important;overflow-wrap:normal}}
+
+/* Document sizes above include the requested reduction from the +1pt readable build. */
+/* Centre contact office titles without the legacy map-item bottom margin. */
+.map .directory-office-details>summary{min-height:54px!important;box-sizing:border-box;align-items:center!important}
+.map .directory-office-details>summary>span{margin:0!important;align-self:center;line-height:1.5}
+/* Search fields use the Welcome portal's pill shape and a quiet leading icon. */
+.authority-input,.revision-search input,.map .search,.map .search input{border-radius:9999px!important}
+.authority-input>svg{opacity:.45;flex-shrink:0}
+.revision-search>div:before{content:'';position:absolute;left:18px;top:50%;transform:translateY(-50%);width:20px;height:20px;background:url('/new.cbmo-site/assets/original/img/ico_search.svg') center/contain no-repeat;opacity:.45;pointer-events:none;z-index:1}
+.revision-search input{padding-left:50px!important;padding-right:44px!important}
+.map .search{max-width:100%;height:56px}
+.map .search input{height:56px;padding:12px 44px 12px 50px!important;background:transparent}
+.map .search>img{left:18px;right:auto;top:50%;transform:translateY(-50%);width:20px;height:20px;opacity:.45;pointer-events:none}
+.map .search .revision-clear{right:10px}
